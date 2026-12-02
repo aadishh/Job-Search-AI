@@ -1,0 +1,108 @@
+# CareerPilot AI — AI-Powered Job Search & Application Agent
+
+A production-ready full-stack AI Job Search & Application Agent built with **Next.js (App Router, TypeScript, Tailwind CSS)**, **FastAPI**, **PostgreSQL + pgvector**, **Redis + Celery**, **Google Gemini API (`google-genai` SDK)**, and **Playwright**.
+
+---
+
+## Architecture Overview
+
+```text
+Job-Search-AI/
+├── backend/
+│   ├── app/
+│   │   ├── main.py              # FastAPI entrypoint, CORS, SlowAPI rate limiting, routers
+│   │   ├── core/                # Pydantic settings, JWT/bcrypt security, structured JSON logging
+│   │   ├── database/            # Async SQLAlchemy, cross-DB pgvector types, Alembic migrations
+│   │   ├── models/              # 17 normalized PostgreSQL tables
+│   │   ├── schemas/             # Request/response + strict Gemini JSON output schemas
+│   │   ├── api/                 # JWT dependencies & modular REST routers
+│   │   ├── services/            # Gemini service, resume parser/customizer, matching, cover letters, exports
+│   │   ├── agents/              # Discovery, JD analysis, matching, resume tailoring, Playwright application
+│   │   ├── integrations/        # Remotive, Arbeitnow, Greenhouse, Lever, and permitted RSS adapters
+│   │   └── tasks/               # Idempotent Celery workers & Beat schedule
+│   ├── tests/                   # Pytest suite (auth, isolation, mocked Gemini, integrations, approval gate)
+│   ├── alembic.ini
+│   ├── requirements.txt
+│   └── Dockerfile
+├── frontend/
+│   ├── app/                     # Next.js App Router (all 13 dashboard pages)
+│   ├── components/              # Responsive DashboardShell & shadcn/ui-style components
+│   ├── hooks/                   # AuthProvider & useAuth
+│   ├── services/                # Typed API client communicating with FastAPI
+│   ├── types/                   # TypeScript interfaces
+│   └── Dockerfile
+├── infra/
+│   ├── docker-compose.yml       # PostgreSQL (pgvector), Redis, Backend, Celery Worker & Beat, Frontend
+│   └── postgres/init.sql        # Enables pgvector & uuid-ossp
+└── .env.example
+```
+
+---
+
+## Safety & Reliability Guarantees
+
+- **Centralized Gemini Service (`backend/app/services/gemini_service.py`)**: Uses the official `google-genai` SDK, reads `GEMINI_API_KEY` and `GEMINI_MODEL` from environment variables, validates all structured responses with Pydantic, implements exponential backoff retries, timeouts, TTL caching, token tracking (`agent_runs`), and log secret redaction.
+- **Prompt-Injection Isolation**: Untrusted job descriptions and resume texts are wrapped in `<UNTRUSTED_*_DATA>` tags with strict system-prompt instructions to ignore embedded commands.
+- **No Fabricated Credentials**: Resume parsing, customization, and cover letter generation are strictly grounded in the user's verified profile and uploaded resume; hallucinated employer names are rejected.
+- **Hybrid Matching Engine**: Combines deterministic scoring (technical skills, years of experience, education, location, remote compatibility) with `pgvector` embeddings and Gemini semantic alignment.
+- **Human-in-the-Loop Application Gate**: Playwright only inspects permitted domains, stops immediately on CAPTCHAs/anti-bot gates, previews prepared fields first (`awaiting_approval`), and **never submits without explicit user approval (`approved=true` and `confirm_submission=true`)**.
+- **User Data Isolation**: Every user-owned record is scoped to `user_id` via JWT authentication dependencies.
+
+---
+
+## Quick Start (Docker Compose)
+
+1. Copy `.env.example` to `.env` and fill in your values:
+   ```bash
+   cp .env.example .env
+   ```
+   Set at minimum:
+   - `GEMINI_API_KEY=<your_google_gemini_api_key>`
+   - `GEMINI_MODEL=gemini-2.5-flash`
+   - `JWT_SECRET_KEY=<long_random_secret>`
+
+2. Build and launch all services (`db`, `redis`, `backend`, `celery_worker`, `celery_beat`, `frontend`):
+   ```bash
+   docker compose -f infra/docker-compose.yml up --build
+   ```
+
+3. Access the services:
+   - **Frontend Dashboard**: http://localhost:3000
+   - **Backend API & Swagger Docs**: http://localhost:8000/docs
+   - **Health Check**: http://localhost:8000/health
+
+---
+
+## Local Development & Testing
+
+### Backend (Python 3.11+)
+
+```bash
+cd backend
+python3.11 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# Run Alembic migrations (against PostgreSQL)
+alembic upgrade head
+
+# Start API server
+uvicorn app.main:app --reload --port 8000
+
+# Run Celery worker & beat (in separate terminals)
+celery -A app.tasks.celery_app:celery_app worker --loglevel=info
+celery -A app.tasks.celery_app:celery_app beat --loglevel=info
+
+# Run automated test suite
+pytest -v
+```
+
+### Frontend (Next.js)
+
+```bash
+cd frontend
+npm install
+npm run dev
+# Build & typecheck
+npm run typecheck && npm run build
+```
