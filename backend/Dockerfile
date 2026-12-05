@@ -15,9 +15,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY requirements.txt .
 RUN pip install --upgrade pip && pip install -r requirements.txt
 
-# Install Playwright Chromium browser and system dependencies for permitted form automation
-RUN playwright install --with-deps chromium
-
 COPY . .
 
 RUN mkdir -p /app/storage/uploads /app/storage/exports

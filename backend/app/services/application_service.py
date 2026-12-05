@@ -138,7 +138,7 @@ class ApplicationService:
         edited_answers: Optional[Dict[str, str]],
         db: AsyncSession,
     ) -> Application:
-        """Enforce explicit human approval gate before any Playwright submission."""
+        """Enforce explicit human approval gate before any submission step."""
         prev_status = application.status
         if edited_answers:
             merged = dict(application.prepared_answers or {})

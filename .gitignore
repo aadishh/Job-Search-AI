@@ -4,6 +4,8 @@
 .env.*.local
 backend/.env
 frontend/.env.local
+*.pem
+infra/certs/*.pem
 
 # Python
 __pycache__/

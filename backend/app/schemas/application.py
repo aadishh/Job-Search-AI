@@ -1,4 +1,4 @@
-"""Cover letter, application tracking, Playwright approval, and assistant schemas."""
+"""Cover letter, application tracking, human-approval, and assistant schemas."""
 
 import uuid
 from datetime import datetime

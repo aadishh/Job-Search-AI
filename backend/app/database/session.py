@@ -1,4 +1,4 @@
-"""Database engine and session management."""
+"""Database engine and session management supporting local Postgres, Aiven TLS Postgres, and SQLite tests."""
 
 from collections.abc import AsyncGenerator
 
@@ -9,9 +9,10 @@ from app.core.config import get_settings
 settings = get_settings()
 
 engine = create_async_engine(
-    settings.DATABASE_URL,
+    settings.effective_async_database_url,
     echo=settings.DEBUG,
     pool_pre_ping=True,
+    connect_args=settings.build_asyncpg_connect_args(),
 )
 
 AsyncSessionLocal = async_sessionmaker(

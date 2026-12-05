@@ -41,7 +41,7 @@ class CoverLetter(Base, UUIDPrimaryKeyMixin, TimestampMixin):
 
 
 class Application(Base, UUIDPrimaryKeyMixin, TimestampMixin):
-    """Tracked job application lifecycle and Playwright human-approval state."""
+    """Tracked job application lifecycle and human-approval state."""
 
     __tablename__ = "applications"
     __table_args__ = (Index("ix_applications_user_status", "user_id", "status"),)

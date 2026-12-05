@@ -29,7 +29,7 @@ const FEATURES = [
   {
     icon: ShieldCheck,
     title: "Human-Approved Applications",
-    desc: "Playwright prepares permitted forms and previews every field. Nothing is ever submitted without your explicit approval.",
+    desc: "Prepares verified application answers, tailored resumes, and cover letters for review before you apply.",
   },
   {
     icon: Bot,
@@ -74,7 +74,7 @@ export default function LandingPage() {
       <main className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
         <section className="mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
-            Powered by Google Gemini, pgvector &amp; Playwright
+            Powered by Google Gemini, pgvector &amp; FastAPI
           </span>
           <h1 className="mt-5 text-4xl font-bold tracking-tight sm:text-5xl">
             Your AI-Powered Job Search &amp; Application Agent

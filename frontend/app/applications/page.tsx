@@ -80,7 +80,7 @@ export default function ApplicationsPage() {
   return (
     <DashboardShell
       title="Application Tracker & Approval Gate"
-      description="Kanban lifecycle board with Playwright form preparation and mandatory human approval before submission."
+      description="Kanban lifecycle board with verified application package preparation and human approval tracking."
     >
       {msg && <div className="mb-4 rounded-lg border border-border bg-card p-3 text-sm">{msg}</div>}
 
@@ -167,7 +167,7 @@ export default function ApplicationsPage() {
                 <option value="withdrawn">Withdrawn</option>
               </select>
               <Button size="sm" variant="outline" onClick={() => void handlePrepare(selected)}>
-                <Play className="mr-1.5 h-3.5 w-3.5" /> Prepare with Playwright
+                <Play className="mr-1.5 h-3.5 w-3.5" /> Prepare Application Package
               </Button>
             </div>
           </CardHeader>

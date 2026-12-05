@@ -164,7 +164,7 @@ async def approve_application(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> ApplicationResponse:
-    """Explicit human-approval endpoint before Playwright submits any job application."""
+    """Explicit human-approval endpoint before submitting or finalizing a job application."""
     app_obj = await _get_owned_application(db, current_user.id, app_id)
     svc = ApplicationService()
     await svc.approve_and_submit(
