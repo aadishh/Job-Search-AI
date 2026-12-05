@@ -70,6 +70,16 @@ def create_app() -> FastAPI:
             content={"detail": "An unexpected internal error occurred."},
         )
 
+    @app.get("/", tags=["System"])
+    async def root() -> dict:
+        return {
+            "status": "ok",
+            "service": settings.APP_NAME,
+            "version": settings.APP_VERSION,
+            "docs": "/docs",
+            "health": "/health",
+        }
+
     @app.get("/health", tags=["System"])
     async def health_check() -> dict:
         return {
