@@ -82,8 +82,10 @@ class Settings(BaseSettings):
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
 
     # CORS & Frontend
-    FRONTEND_URL: str = "http://localhost:3000"
+    FRONTEND_URL: str = "https://job-search-ai-jet.vercel.app"
     BACKEND_CORS_ORIGINS: Annotated[List[str], NoDecode] = [
+        "https://job-search-ai-jet.vercel.app",
+        "https://job-search-5hc6uujce-system-e22f.vercel.app",
         "http://localhost:3000",
         "http://127.0.0.1:3000",
     ]

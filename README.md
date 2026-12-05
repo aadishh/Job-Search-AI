@@ -114,3 +114,20 @@ npm run dev
 # Build & typecheck
 npm run typecheck && npm run build
 ```
+
+---
+
+## Deploying for Free (Render + Vercel + Aiven)
+
+1. **Backend (`backend/`) on Render**
+   - Use the root [`render.yaml`](./render.yaml) Blueprint (Render dashboard → **New +** → **Blueprint** → select your repo).
+   - Fill in the prompted `sync: false` environment variables:
+     - `GEMINI_API_KEY`
+     - `DATABASE_URL` and `SYNC_DATABASE_URL` (Aiven PostgreSQL)
+     - `REDIS_URL`, `CELERY_BROKER_URL`, `CELERY_RESULT_BACKEND` (Aiven Valkey `rediss://...`)
+     - `FRONTEND_URL` and `BACKEND_CORS_ORIGINS` (your Vercel URL, e.g. `https://your-app.vercel.app`)
+
+2. **Frontend (`frontend/`) on Vercel**
+   - Import the repo in Vercel with **Root Directory** = `frontend`.
+   - Set `NEXT_PUBLIC_API_URL=https://<your-render-service>.onrender.com/api/v1`.
+   - Redeploy Render (or update `FRONTEND_URL` / `BACKEND_CORS_ORIGINS`) once you have the Vercel domain.

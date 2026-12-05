@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: careerpilot-backend
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: ENVIRONMENT
+        value: production
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: GEMINI_EMBEDDING_MODEL
+        value: text-embedding-004
+      - key: DATABASE_URL
+        sync: false
+      - key: SYNC_DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: CELERY_BROKER_URL
+        sync: false
+      - key: CELERY_RESULT_BACKEND
+        sync: false
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: FRONTEND_URL
+        value: https://job-search-ai-jet.vercel.app
+      - key: BACKEND_CORS_ORIGINS
+        value: https://job-search-ai-jet.vercel.app,https://job-search-5hc6uujce-system-e22f.vercel.app,http://localhost:3000,http://127.0.0.1:3000
+      - key: UPLOAD_DIR
+        value: /tmp/storage/uploads
+      - key: EXPORT_DIR
+        value: /tmp/storage/exports
