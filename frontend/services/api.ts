@@ -21,8 +21,13 @@ import type {
   WorkExperience,
 } from "@/types/api";
 
-const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
+const rawApiBase = (
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1"
+).replace(/\/+$/, "");
+
+const API_BASE = rawApiBase.endsWith("/api/v1")
+  ? rawApiBase
+  : `${rawApiBase}/api/v1`;
 
 const ACCESS_KEY = "jobagent_access_token";
 const REFRESH_KEY = "jobagent_refresh_token";
